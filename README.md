@@ -102,3 +102,7 @@ order=0,1,2,3
 ## Related
 
 - [multicam-studio](https://github.com/smihc0671/multicam-studio): a Qt application that shows the same four cameras as one panoramic view and records them.
+
+## License
+
+Released under the [MIT License](LICENSE).
