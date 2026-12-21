@@ -1,0 +1,110 @@
+MultiCameraShm - Kısa Terminal Komutları
+========================================
+
+
+PROJE KLASÖRÜ
+-------------
+cd ~/MultiCameraShm
+
+
+İLK BUILD / CMAKE OLUŞTURMA
+---------------------------
+cmake -S . -B build
+cmake --build build -j 
+
+
+SADECE KOD DEĞİŞTİYSE BUILD
+---------------------------
+cd ~/MultiCameraShm
+cmake --build build -j
+
+
+TEMİZ BUILD
+-----------
+cd ~/MultiCameraShm
+rm -rf build
+cmake -S . -B build
+cmake --build build -j
+
+
+WRITER
+-------------
+./build/writer config/app.ini
+
+
+4 LOGICAL KAMERA SİMÜLASYONU
+----------------------------
+
+QT config commandLine argument
+config/app.ini --simulate-4
+
+./build/writer config/app.ini --simulate-4
+
+
+QT READER
+---------
+./build/qt_reader config/app.ini
+
+
+RAW FRAME INSPECTOR
+-------------------
+./build/raw_monitor
+
+
+TEK SATIRDA BUILD +  WRITER
+---------------------------------
+cd ~/MultiCameraShm && cmake --build build -j && ./build/writer config/app.ini
+
+
+TEK SATIRDA BUILD + SIMULATE-4
+------------------------------
+cd ~/MultiCameraShm && cmake --build build -j && ./build/writer config/app.ini --simulate-4
+
+
+SYSTEM V SHARED MEMORY KONTROLÜ
+-------------------------------
+ipcs -m
+
+PID BİLGİLERİYLE:
+ipcs -m -p
+
+
+SHARED MEMORY SEGMENTİNİ ELLE SİLME
+-----------------------------------
+ipcrm -m SHMID
+
+Örnek:
+ipcrm -m 65567
+
+
+KAMERA CİHAZLARINI GÖRME
+------------------------
+v4l2-ctl --list-devices
+
+
+KAMERA FORMATLARINI GÖRME
+-------------------------
+v4l2-ctl -d /dev/video0 --list-formats-ext
+
+
+4 KAMERA İÇİN FORMAT KONTROLÜ
+-----------------------------
+v4l2-ctl -d /dev/video0 --list-formats-ext
+v4l2-ctl -d /dev/video1 --list-formats-ext
+v4l2-ctl -d /dev/video2 --list-formats-ext
+v4l2-ctl -d /dev/video3 --list-formats-ext
+
+
+PRATİK KULLANIM
+---------------
+Terminal 1:
+cd ~/MultiCameraShm
+./build/writer config/app.ini --simulate-4
+
+Terminal 2:
+cd ~/MultiCameraShm
+./build/qt_reader config/app.ini
+
+Terminal 3:
+cd ~/MultiCameraShm
+./build/raw_monitor

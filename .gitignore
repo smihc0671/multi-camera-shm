@@ -1,0 +1,19 @@
+# Build output
+build*/
+cmake-build-*/
+*.o
+*.a
+*.so
+
+# Qt Creator / IDE
+CMakeLists.txt.user*
+*.autosave
+.vscode/
+.idea/
+
+# Local-only material (reports, raw captures) — not published
+_local/
+
+# OS
+Thumbs.db
+.DS_Store
